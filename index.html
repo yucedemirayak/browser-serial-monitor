@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Browser Serial Monitor</title>
+<link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+<header>
+  <h1>SERIAL MONITOR</h1>
+
+  <label class="toggle">Baud
+    <select id="baudRate">
+      <option>300</option><option>1200</option><option>2400</option>
+      <option>4800</option><option>9600</option><option>19200</option>
+      <option>38400</option><option>57600</option>
+      <option selected>115200</option><option>230400</option>
+      <option>460800</option><option>921600</option>
+    </select>
+  </label>
+
+  <label class="toggle">Data
+    <select id="dataBits"><option>7</option><option selected>8</option></select>
+  </label>
+
+  <label class="toggle">Stop
+    <select id="stopBits"><option selected>1</option><option>2</option></select>
+  </label>
+
+  <label class="toggle">Parity
+    <select id="parity">
+      <option value="none" selected>none</option>
+      <option value="even">even</option>
+      <option value="odd">odd</option>
+    </select>
+  </label>
+
+  <label class="toggle">Flow
+    <select id="flowControl">
+      <option value="none" selected>none</option>
+      <option value="hardware">hardware</option>
+    </select>
+  </label>
+
+  <button id="connectBtn" class="primary">Bağlan</button>
+  <button id="clearBtn">Temizle</button>
+  <button id="downloadBtn">İndir</button>
+
+  <span class="status">
+    <span id="statusDot" class="dot"></span>
+    <span id="statusText">Bağlı değil</span>
+  </span>
+</header>
+
+<main>
+  <div id="terminal" aria-live="polite"></div>
+</main>
+
+<footer>
+  <label class="toggle">
+    <input type="checkbox" id="showTimestamp" checked /> Timestamp
+  </label>
+  <label class="toggle">
+    <input type="checkbox" id="autoscroll" checked /> Autoscroll
+  </label>
+  <label class="toggle">EOL
+    <select id="lineEnding">
+      <option value="">none</option>
+      <option value="lf">LF</option>
+      <option value="cr">CR</option>
+      <option value="crlf" selected>CRLF</option>
+    </select>
+  </label>
+  <input id="sendInput" placeholder="Komut yaz, Enter ile gönder…" autocomplete="off" disabled />
+  <button id="sendBtn" disabled>Gönder</button>
+</footer>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
